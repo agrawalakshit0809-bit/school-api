@@ -1,17 +1,12 @@
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "Akshit.1108", // your password
-  database: "school_db"
-});
+const db = mysql.createConnection(process.env.MYSQL_URL);
 
 db.connect((err) => {
   if (err) {
-    console.log("DB Error:", err);
+    console.error("DB Error:", err);
   } else {
-    console.log("MySQL Connected ✅");
+    console.log("Connected to Railway MySQL 🚀");
   }
 });
 
